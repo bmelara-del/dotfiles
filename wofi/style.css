@@ -1,0 +1,75 @@
+
+/* ===============================
+   WOFI – Cosmic Neon Rice
+   =============================== */
+
+window {
+  margin: 0px;
+  padding: 12px;
+  border-radius: 14px;
+
+  background-color: rgba(10, 10, 20, 0.78);
+  border: 2px solid rgba(168, 85, 247, 0.55);
+
+  font-family: "JetBrainsMono Nerd Font";
+  font-size: 13px;
+}
+
+/* Search bar */
+#input {
+  margin: 8px;
+  padding: 10px 14px;
+
+  border-radius: 10px;
+  border: 2px solid rgba(168, 85, 247, 0.7);
+  box-shadow: 0 0 8px rgba(168, 85, 247, 0.35);
+
+  background-color: rgba(18, 18, 30, 0.85);
+  color: #e5d9ff;
+
+  caret-color: #a855f7;
+}
+
+/* Entry box */
+#inner-box {
+  margin: 6px;
+  padding: 6px;
+}
+
+/* Scroll area */
+#outer-box {
+  margin: 6px;
+  padding: 6px;
+}
+
+/* App list */
+#scroll {
+  margin-top: 6px;
+}
+
+/* Each entry */
+#entry {
+  padding: 10px 12px;
+  border-radius: 10px;
+  color: #cdd6f4;
+}
+
+/* Hovered entry */
+#entry:selected {
+  background: linear-gradient(
+    90deg,
+    rgba(168, 85, 247, 0.35),
+    rgba(24, 214, 255, 0.35)
+  );
+  color: #ffffff;
+}
+
+/* App name */
+#text {
+  margin-left: 8px;
+}
+
+/* Icons */
+#img {
+  margin-right: 10px;
+}

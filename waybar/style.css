@@ -1,0 +1,77 @@
+
+* {
+  font-family: JetBrainsMono Nerd Font;
+  font-size: 11px;
+  min-height: 0;
+}
+
+window#waybar {
+  background:  rgba(10, 10, 14, 0.70);
+  color: #d7d2ff;
+  border-bottom: 1px solid rgba(120, 80, 170, 0.35);
+}
+
+/* ===== Workspace pills ===== */
+#workspaces button {
+  padding: 4px 10px;
+  margin: 3px;
+  border-radius: 9px;
+  background: rgba(18, 16, 24, 0.75);
+  color: rgba(215, 210, 255, 0.75);
+  border: 1px solid rgba(168, 85, 247, 0.20);
+}
+
+#workspaces button:hover {
+  color: #d7d2ff;
+  border-color: rgba(24, 214, 255, 0.55);
+}
+
+#workspaces button.focused {
+  background: rgba(168, 85, 247, 0.35);          /* purple glow */
+  color: #d7d2ff;
+  border: 1px solid rgba(255, 59, 212, 0.55);     /* magenta edge */
+}
+
+/* ===== Module blocks ===== */
+#cpu,
+#memory,
+#disk,
+#battery,
+#pulseaudio,
+#network,
+#clock,
+#custom-power,
+#clock\.date {
+  background: rgba(22, 18, 28, 0.85);
+  margin: 4px 3px;
+  padding: 4px 10px;
+  border-radius: 9px;
+  border: 1px solid rgba(24, 214, 255, 0.18);     /* cyan outline */
+  color: #d7d2ff;
+}
+
+/* Make the center clocks feel “highlighted” like the wallpaper glow */
+#clock.date, #clock {
+  border-color: rgba(168, 85, 247, 0.25);         /* purple outline */
+}
+
+/* ===== Accent coloring (optional, looks great with your wallpaper) ===== */
+#cpu { border-color: rgba(24, 214, 255, 0.35); }
+#disk { border-color: rgba(0, 167, 214, 0.35); }
+#memory { border-color: rgba(168, 85, 247, 0.35); }
+#network { border-color: rgba(24, 214, 255, 0.35); }
+
+/* Battery states (purple -> magenta -> danger) */
+#battery.warning { border-color: rgba(255, 59, 212, 0.55); }
+#battery.critical { border-color: rgba(255, 77, 109, 0.70); }
+
+/* ===== Power button ===== */
+#custom-power {
+  background: rgba(255, 59, 212, 0.35);           /* magenta glow block */
+  border-color: rgba(255, 59, 212, 0.70);
+  color: #d7d2ff;
+}
+
+#custom-power:hover {
+  background: rgba(255, 59, 212, 0.50);
+}

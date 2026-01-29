@@ -1,0 +1,127 @@
+{
+  "layer": "top",
+  "position": "top",
+  "exclusive": true,
+  "height": 30,
+  "modules-left": [
+    "sway/workspaces",
+    "tray"
+  ],
+  "modules-center": [
+    "clock#date",
+    "clock"
+  ],
+  "modules-right": [
+    "cpu",
+    "memory",
+    "disk",
+    "battery",
+    "pulseaudio",
+    "network",
+    "custom/power"
+  ],
+
+  "custom/separator": {
+    "format": "|"
+  },
+  "disk": {
+    "interval": 60,
+    "format": "DISK {percentage_used}%",
+    "tooltip-format": "{used}/{total}"
+  },
+  "cpu": {
+    "interval": 1,
+    "format": "CPU {usage}%",
+    "tooltip-format": "{usage}%",
+    "on-click": "swaymsg exec gnome-system-monitor"
+  },
+  "sway/workspaces": {
+    "on-click": "activate",
+    "format": "{icon}",
+    "format-icons": {
+      "1": "I",
+      "2": "II",
+      "3": "III",
+      "4": "IV",
+      "5": "V",
+      "6": "VI",
+      "7": "VII",
+      "8": "VIII",
+      "9": "IX",
+      "10": "X",
+      "focused": "󱓻"
+    }
+  },
+
+  "sway/scratchpad": {
+    "format": " {:%a %d %b}   {:%I:%M %p}",
+    "show-empty": false,
+    "tooltip": true,
+    "tooltip-format": "{app}: {title}"
+  },
+  "clock#date": {
+    "format": "{:%a %b %d}",
+    "tooltip": true,
+    "tooltip-format": "<tt>{calendar}</tt>"
+  },
+  
+  "clock": {
+    "format": "{:%I:%M %p}",
+    "tooltip": true,
+    "tooltip-format": false,
+    "on-click": "swaymsg exec gnome-calendar"
+  },
+  "battery": {
+    "states": {
+    "warning": 25,
+    "critical": 10
+    },
+    "format": " 󰍛 {capacity}% | ",
+    "format-charging": " 󰂄 {capacity}% | " ,
+    "format-plugged": "  {capacity}% | ",
+    "tooltip": true,
+
+    "on-click": "kitty -e sh -lc 'upower -i $(upower -e | grep BAT); read'",
+    "on-scroll-up": "brightnessctl set +5%",
+    "on-scroll-down": "brightnessctl set 5%-"
+  },
+
+  "pulseaudio": {
+    "format": "VOL {volume}%",
+    "format-muted": " M",
+    "on-click": "pavucontrol", 
+    "scroll-step": 5.0 
+  },
+
+  "network": {
+    "interface": "enp9s0",
+
+    "format": "󰈀 LAN",
+    "format-default": "󰈀 LAN",
+
+    "format-ethernet": "󰈀 LAN",
+    "format-linked": "󰈀 LAN",
+    "format-wifi": " {essid}",
+    "format-disconnected": "󰈂",
+    "format-disabled": "󰈂",
+
+    "tooltip-format": "{ifname}"
+  },
+
+  "memory": {
+    "interval": 1,
+    "format": "RAM {}%",
+    "tooltip-format": "{used}/{total} GiB",
+    "on-click": "swaymsg exec gnome-system-monitor"
+  },
+  "custom/power": {
+    "format": "⏻",
+    "tooltip": false,
+    "on-click": "wlogout"
+  },
+  
+  "tray": {
+    "icon-size": 18,
+    "spacing": 10
+  }
+}
